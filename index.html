@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ヒルウラ編集者コミュニティ｜編集を、次の場所へ。</title>
+<meta name="description" content="編集者200名規模の制作会社・株式会社ヒルウラが運営する、未経験〜駆け出し編集者のためのDiscordコミュニティ。月¥3,000・7日返金保証つき。" />
+<meta property="og:title" content="ヒルウラ編集者コミュニティ｜編集を、次の場所へ。" />
+<meta property="og:description" content="編集者200名規模の制作会社が運営する、未経験〜駆け出し編集者のためのコミュニティ。月¥3,000・7日返金保証つき。" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./assets/banner.png" />
+<link rel="icon" type="image/png" href="./assets/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+<style>
+  :root {
+    --navy: #0B1B3A;
+    --navy-2: #13284C;
+    --navy-3: #1A2D5A;
+    --orange: #FF6B1A;
+    --orange-light: #FF8A3D;
+    --text: #1A1A1A;
+    --text-mute: #5A6478;
+    --bg: #FAFAF7;
+    --line: #E5E7EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 80px 0; }
+  .section-narrow { padding: 60px 0; }
+
+  /* HEADER */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { font-weight: 900; color: var(--navy); font-size: 16px; letter-spacing: .04em; }
+  .nav-cta {
+    background: var(--orange);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,26,.4); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 50%, var(--navy) 100%);
+    color: white;
+    padding: 100px 0 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; text-align: center; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,138,61,.15);
+    color: var(--orange-light);
+    border: 1px solid rgba(255,138,61,.4);
+    padding: 6px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    letter-spacing: .02em;
+  }
+  .hero h1 .accent { color: var(--orange-light); }
+  .hero .lead {
+    font-size: clamp(15px, 2vw, 19px);
+    color: rgba(255,255,255,.85);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.9;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 18px 40px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 17px;
+    box-shadow: 0 10px 30px rgba(255,107,26,.35);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(255,107,26,.5); }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    display: block;
+    font-size: 32px; font-weight: 900;
+    color: var(--orange-light);
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .1em;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-title h2 {
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .section-title .sub {
+    color: var(--text-mute);
+    font-size: 14px;
+    letter-spacing: .08em;
+  }
+
+  /* PAIN POINTS */
+  .pain-list {
+    max-width: 780px; margin: 0 auto;
+    display: grid; gap: 16px;
+  }
+  .pain-item {
+    background: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    border-left: 4px solid var(--orange);
+    box-shadow: 0 2px 8px rgba(11,27,58,.04);
+    font-size: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .pain-item::before {
+    content: '☐';
+    color: var(--orange);
+    font-size: 18px;
+    flex: 0 0 auto;
+  }
+
+  /* VALUE CARDS */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .value-card {
+    background: white;
+    padding: 32px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(11,27,58,.08);
+  }
+  .value-num {
+    display: inline-block;
+    width: 36px; height: 36px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    font-weight: 900;
+    text-align: center;
+    line-height: 36px;
+    margin-bottom: 16px;
+  }
+  .value-card h3 {
+    font-size: 18px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .value-card p {
+    font-size: 14px;
+    color: var(--text-mute);
+    line-height: 1.8;
+  }
+
+  /* PRICE */
+  .price-section { background: var(--navy); color: white; }
+  .price-section .section-title h2 { color: white; }
+  .price-section .section-title .sub { color: rgba(255,255,255,.6); }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--navy-3);
+    padding: 36px 28px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+    position: relative;
+  }
+  .price-card.recommended {
+    border: 2px solid var(--orange);
+    background: linear-gradient(180deg, rgba(255,107,26,.12) 0%, var(--navy-3) 60%);
+    transform: scale(1.04);
+  }
+  .price-card.recommended::before {
+    content: '🌟 おすすめ';
+    position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--orange);
+    color: white;
+    font-size: 12px; font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .price-card .plan {
+    font-size: 14px;
+    color: rgba(255,255,255,.65);
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+  }
+  .price-card .amount {
+    font-size: 36px; font-weight: 900;
+    color: white;
+  }
+  .price-card .amount .yen { font-size: 18px; opacity: .7; }
+  .price-card .amount .unit { font-size: 14px; opacity: .6; margin-left: 4px; }
+  .price-card .note {
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+  .price-guarantee {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: rgba(255,255,255,.7);
+  }
+  .price-guarantee strong { color: var(--orange-light); }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 18px 24px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 400;
+    transition: transform .2s ease;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item .faq-body {
+    padding: 0 24px 20px;
+    color: var(--text-mute);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .final-cta h2 {
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 900;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .final-cta p {
+    font-size: 16px;
+    opacity: .95;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    line-height: 1.9;
+  }
+  .final-cta-btn {
+    display: inline-block;
+    background: white;
+    color: var(--orange);
+    padding: 18px 48px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    transition: transform .2s ease;
+  }
+  .final-cta-btn:hover { transform: translateY(-3px); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.6);
+    padding: 40px 0 30px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .footer .company { color: white; font-weight: 700; margin-bottom: 8px; }
+  .footer .links { margin-top: 12px; }
+  .footer .links a { color: rgba(255,255,255,.5); margin: 0 12px; }
+  .footer .links a:hover { color: var(--orange-light); }
+
+  /* STICKY MOBILE CTA */
+  .sticky-cta {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px;
+    z-index: 100;
+  }
+  .sticky-cta a {
+    display: block;
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  @media (max-width: 720px) {
+    .sticky-cta { display: block; }
+    body { padding-bottom: 80px; }
+    .hero { padding: 60px 0 80px; }
+    .section { padding: 60px 0; }
+    .price-card.recommended { transform: none; }
+  }
+
+  /* DRAFT BADGE */
+  .draft-badge {
+    background: #fef3c7;
+    color: #92400e;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #fde68a;
+  }
+</style>
+</head>
+<body>
+
+<div class="draft-badge">⚠️ 草案ページ（最終確認前）／ローンチ予定 2026/06/01</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">ヒルウラ編集者コミュニティ</a>
+    <a href="#join" class="nav-cta">参加する</a>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container hero-inner">
+    <span class="hero-badge">未経験〜駆け出し編集者向け</span>
+    <h1>
+      動画編集、始めてみたい。<br>
+      でも何から手をつけていいか、<br class="sp-only">わからない。<br>
+      <span class="accent">そんなあなたのための、月¥3,000の登竜門。</span>
+    </h1>
+    <p class="lead">
+      編集者<strong>200名</strong>規模の制作会社・株式会社ヒルウラが運営する、<br>
+      未経験〜駆け出し編集者のためのDiscordコミュニティ。<br>
+      学んで、相談して、成長したら次のステップへ。
+    </p>
+    <a href="#join" class="hero-cta">7日間返金保証つきで参加する →</a>
+    <p class="hero-sub">初期メンバー先着100名は <strong>6ヶ月間 ¥2,500</strong> で参加可能</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">200</span>
+        <span class="label">名の制作軍</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">¥3,000</span>
+        <span class="label">月額固定</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">7日</span>
+        <span class="label">返金保証</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>こんなことで止まっていませんか？</h2>
+      <p class="sub">最初の3ヶ月が、いちばんつらい</p>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item">独学でPremiere ProやDaVinci Resolveを触ったが、すぐ詰まる</div>
+      <div class="pain-item">YouTubeチュートリアルを見ても、自分の作りたいものに応用できない</div>
+      <div class="pain-item">スクールに数十万円払う前に、雰囲気を確かめたい</div>
+      <div class="pain-item">案件を取ったことはあるが、単価が¥1,000〜¥3,000のまま上がらない</div>
+      <div class="pain-item">周りに動画編集の話ができる仲間がいない</div>
+      <div class="pain-item">続けられるか不安で、いきなり高額スクールには踏み切れない</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: white;">
+  <div class="container">
+    <div class="section-title">
+      <h2>月¥3,000で、4つの価値が手に入る</h2>
+      <p class="sub">"発注する側" が運営するコミュニティ</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-num">1</span>
+        <h3>0→1初心者の登竜門</h3>
+        <p>未経験〜駆け出し編集者にフォーカス。Premiere Pro / DaVinci Resolve / CapCutの基礎教材から、案件獲得までを一気通貫でカバー。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">2</span>
+        <h3>高取彪芽による限定配信</h3>
+        <p>ヒルウラ代表が、初心者のために語る限定ラジオ・対談動画を週1本。最初の案件・続けるマインド・単価を上げる思考法。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">3</span>
+        <h3>成長したら次のステップ</h3>
+        <p>ヒルウラ社内採用への推薦ルートあり。編集者→制作ディレクター→経営パートナーまで、キャリア階段を内側から見せられる。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">4</span>
+        <h3>仲間と一緒に走る場所</h3>
+        <p>同じく0→1の初心者が集まるDiscord。質問・相談・添削が日常会話レベルで飛び交う。月1勉強会と隔週1on1相談（抽選）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="section price-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>シンプルで、後悔しない料金設計</h2>
+      <p class="sub">7日以内なら全額返金、いつでも解約可</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <p class="plan">月額プラン</p>
+        <p class="amount"><span class="yen">¥</span>3,000<span class="unit">/月</span></p>
+        <p class="note">入会金 ¥0<br>7日以内全額返金保証</p>
+      </div>
+      <div class="price-card recommended">
+        <p class="plan">初期メンバー特典</p>
+        <p class="amount"><span class="yen">¥</span>2,500<span class="unit">/月</span></p>
+        <p class="note"><strong>先着100名限定</strong><br>6ヶ月間¥2,500で固定<br>7ヶ月目以降¥3,000</p>
+      </div>
+      <div class="price-card">
+        <p class="plan">年額プラン</p>
+        <p class="amount"><span class="yen">¥</span>30,000<span class="unit">/年</span></p>
+        <p class="note">月額換算¥2,500<br>実質17%OFF</p>
+      </div>
+    </div>
+    <p class="price-guarantee">
+      <strong>値上げしない約束</strong>：ご入会時の月額を将来にわたって維持します。
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>編集経験ゼロでも入れますか？</summary>
+        <div class="faq-body">はい。むしろこのコミュニティは「これから始める人」「始めたばかりの人」を主なターゲットにしています。Premiere Pro / DaVinci Resolve / CapCutの基礎から学べる教材を用意しています。</div>
+      </details>
+      <details class="faq-item">
+        <summary>解約は簡単にできますか？</summary>
+        <div class="faq-body">いつでも解約可能です。解約フォームから手続きを進める際、任意で「キャリア相談」をご案内しています（強制ではありません）。希望されない方はそのまま解約手続きを進められます。</div>
+      </details>
+      <details class="faq-item">
+        <summary>7日返金保証の条件は？</summary>
+        <div class="faq-body">入会から7日以内であれば、理由を問わず全額返金します。返金フォームから申請いただければ、3営業日以内に返金処理を行います。</div>
+      </details>
+      <details class="faq-item">
+        <summary>ヒルウラに採用される条件は？</summary>
+        <div class="faq-body">コミュニティ内で実績を積み、推薦基準を満たした方を社内採用面談に推薦するルートを用意しています。ただし入会＝採用保証ではありません。あくまで「成長した結果として採用の道がある」とお考えください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>案件紹介はありますか？</summary>
+        <div class="faq-body">メンバー間で案件をシェアできるチャンネルを用意しています。ヒルウラから直接案件を流す形ではなく、コミュニティ内で「相談・コラボ・紹介」が起きる設計です。</div>
+      </details>
+      <details class="faq-item">
+        <summary>月¥3,000の根拠は？</summary>
+        <div class="faq-body">競合となる編集者向けサロン（クリエイターズジャパン¥2,480、TecFound¥3,300等）と比較した上で、「ヒルウラが直接運営する制作会社運営コミュニティ」としての価値を踏まえた価格です。値上げしない方針なので、長期的に安心してご利用いただけます。</div>
+      </details>
+      <details class="faq-item">
+        <summary>退会後、限定動画は見られますか？</summary>
+        <div class="faq-body">退会後は限定コンテンツへのアクセスが終了します。ただし在籍中にダウンロードした教材は、個人利用の範囲内であれば引き続きご利用いただけます。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>「このまま動画編集を始めなくていいのか？」</h2>
+  <p>
+    月¥3,000、1日¥100。<br>
+    飲み会1回ガマンすれば、1ヶ月分の自己投資ができます。<br>
+    7日以内なら全額返金。
+  </p>
+  <a href="#" class="final-cta-btn">7日間返金保証つきで参加する →</a>
+  <p style="margin-top: 16px; font-size: 13px; opacity: .8;">
+    初期メンバー特典：先着100名限定 6ヶ月¥2,500
+  </p>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p class="company">株式会社ヒルウラ</p>
+    <p>代表取締役 高取 彪芽 ／ 事業責任者 小川 翔永</p>
+    <p class="links">
+      <a href="#">特定商取引法に基づく表記</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">利用規約</a>
+      <a href="#">お問合せ</a>
+    </p>
+    <p style="margin-top: 24px; opacity: .4;">© 2026 株式会社ヒルウラ</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#join">7日返金保証つきで参加する →</a>
+</div>
+
+</body>
+</html>
